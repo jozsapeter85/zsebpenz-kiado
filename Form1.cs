@@ -15,6 +15,7 @@ namespace zsebpenz_kiado
         {
             lbxexpenses.Items.Clear();
             spent = 0;
+            foodspent = 0;
             left = (int)nudbugdet.Value;
             lblremaining.Text = $"maradt: {left}";
             lblspent.Text = $"elköltve: {spent}";
