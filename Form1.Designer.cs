@@ -201,7 +201,7 @@
             lblspent.Name = "lblspent";
             lblspent.Size = new Size(126, 19);
             lblspent.TabIndex = 1;
-            lblspent.Text = "elköltve: 0ft";
+            lblspent.Text = "elköltve: ";
             // 
             // Form1
             // 
@@ -225,7 +225,7 @@
             Controls.Add(nudamount);
             Controls.Add(nudbugdet);
             Name = "Form1";
-            Text = "Form1";
+            Text = "zsebpénz-napló";
             ((System.ComponentModel.ISupportInitialize)nudbugdet).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudamount).EndInit();
             ResumeLayout(false);

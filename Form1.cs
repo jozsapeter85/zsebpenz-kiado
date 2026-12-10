@@ -4,14 +4,43 @@ namespace zsebpenz_kiado
     {
         public Form1()
         {
+           
             InitializeComponent();
             btnexit.Click += Btnexit_Click;
             btnadd.Click += Btnadd_Click;
+            btnnewweek.Click += Btnnewweek_Click;
+        }
+
+        private void Btnnewweek_Click(object? sender, EventArgs e)
+        {
+            lbxexpenses.Items.Clear();
+            spent = 0;
+            left = 0;
+            lblremaining.Text = $"maradt: {left}";
+            lblspent.Text = $"elköltve: {spent}";
+            lblcount.Text = $"kiadások száma: {lbxexpenses.Items.Count}";
         }
 
         private void Btnadd_Click(object? sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            if (cbcategory.SelectedItem == null) 
+            {
+                MessageBox.Show("Kérlek adj meg legalább egy kategóriát a kiadásokhoz!", "Hiba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return; 
+            }
+            
+            string row = $"{nudbugdet.Value}; {tbname.Text}; {nudamount.Value}; {cbcategory.SelectedItem?.ToString()}";
+            lbxexpenses.Items.Add(row);
+            spent += (int)nudamount.Value;
+            left = (int)nudbugdet.Value - spent;
+            lblremaining.Text = $"maradt: {left}";
+            lblspent.Text = $"elköltve: {spent}";
+            lblcount.Text = $"kiadások száma: {lbxexpenses.Items.Count}";
+            if (cbcategory.SelectedItem?.ToString() == "étel")
+            {
+                lblfood.Text = $"ebből étel: {spent}";
+            }
+
         }
 
         private void Btnexit_Click(object? sender, EventArgs e)
@@ -23,6 +52,7 @@ namespace zsebpenz_kiado
         {
 
         }
+        public int left;
+        public int spent = 0;
     }
-
 }
