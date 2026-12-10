@@ -15,10 +15,11 @@ namespace zsebpenz_kiado
         {
             lbxexpenses.Items.Clear();
             spent = 0;
-            left = 0;
+            left = (int)nudbugdet.Value;
             lblremaining.Text = $"maradt: {left}";
             lblspent.Text = $"elköltve: {spent}";
             lblcount.Text = $"kiadások száma: {lbxexpenses.Items.Count}";
+            lblfood.Text = $"ebből étel: {foodspent}";
         }
 
         private void Btnadd_Click(object? sender, EventArgs e)
@@ -38,7 +39,8 @@ namespace zsebpenz_kiado
             lblcount.Text = $"kiadások száma: {lbxexpenses.Items.Count}";
             if (cbcategory.SelectedItem?.ToString() == "étel")
             {
-                lblfood.Text = $"ebből étel: {spent}";
+                foodspent += (int)nudamount.Value;
+                lblfood.Text = $"ebből étel: {foodspent}";
             }
 
         }
@@ -54,5 +56,6 @@ namespace zsebpenz_kiado
         }
         public int left;
         public int spent = 0;
+        public int foodspent = 0;
     }
 }
